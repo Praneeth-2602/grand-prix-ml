@@ -1,0 +1,14 @@
+# Unified single-project demo: all five F1 repos as one Compose stack.
+#
+# Single entry point that builds and runs every repo together:
+#   f1-data-engine  -> data-ingest batch job
+#   f1-tyre-engine  -> tyre-api        (published 8001 -> 8000)
+#   f1-strategy-engine -> strategy-api (published 8002 -> 8000)
+#   f1-platform     -> kafka, mlflow, stream_processor, prediction_service, platform_api (8000), prometheus, grafana (3001)
+#   f1-webapp       -> webapp (published 3000, live mode, reads tyre/strategy/platform APIs)
+#
+# Run from the f1 project root:
+#   docker compose -f docker-compose.yml up --build
+#
+include:
+  - f1-platform/compose.yaml

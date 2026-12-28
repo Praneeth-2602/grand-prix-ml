@@ -1,0 +1,97 @@
+{
+  "session_key": 202601,
+  "seed": 42,
+  "simulator_version": "0.1.0",
+  "tyre_model_version": "fake-tyre-v1",
+  "data_version": null,
+  "rank_correlation": 1.0,
+  "mean_position_error": 0.0,
+  "actual_positions": {
+    "A": 1,
+    "B": 2,
+    "C": 3,
+    "D": 4
+  },
+  "strategies": [
+    {
+      "pit_laps": [],
+      "compounds": [
+        "SOFT"
+      ],
+      "expected_position": {
+        "A": 1.0,
+        "B": 2.0,
+        "C": 3.0,
+        "D": 4.0
+      },
+      "podium_probability": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 0.0
+      },
+      "points_probability": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0
+      }
+    },
+    {
+      "pit_laps": [
+        15
+      ],
+      "compounds": [
+        "SOFT",
+        "HARD"
+      ],
+      "expected_position": {
+        "A": 1.0,
+        "B": 2.0,
+        "C": 3.0,
+        "D": 4.0
+      },
+      "podium_probability": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 0.0
+      },
+      "points_probability": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0
+      }
+    },
+    {
+      "pit_laps": [
+        10,
+        20
+      ],
+      "compounds": [
+        "SOFT",
+        "HARD",
+        "SOFT"
+      ],
+      "expected_position": {
+        "A": 1.01,
+        "B": 1.99,
+        "C": 3.0,
+        "D": 4.0
+      },
+      "podium_probability": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 0.0
+      },
+      "points_probability": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Build artifacts / virtual environments
+node_modules/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.next/
+build/
+artifacts/
+mlruns/
+.env
+*.pyc
+__pycache__/
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# GitHub (repo-specific state)
+.github/
+
+# Local scaffolding (not part of the product)
+docs/superpowers/

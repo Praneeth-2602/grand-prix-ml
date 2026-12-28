@@ -1,0 +1,640 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "F1 Tyre Engine API",
+    "version": "v1"
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "tags": [
+          "model"
+        ],
+        "summary": "Health",
+        "operationId": "health_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/version": {
+      "get": {
+        "tags": [
+          "model"
+        ],
+        "summary": "Version Endpoint",
+        "operationId": "version_endpoint_v1_version_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/model/info": {
+      "get": {
+        "tags": [
+          "model"
+        ],
+        "summary": "Model Info",
+        "operationId": "model_info_v1_model_info_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelInfoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/model/card": {
+      "get": {
+        "tags": [
+          "model"
+        ],
+        "summary": "Model Card",
+        "operationId": "model_card_v1_model_card_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelCardResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/predict/lap": {
+      "post": {
+        "tags": [
+          "predict"
+        ],
+        "summary": "Predict Lap",
+        "operationId": "predict_lap_v1_predict_lap_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictLapRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictLapResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/predict/curve": {
+      "post": {
+        "tags": [
+          "predict"
+        ],
+        "summary": "Predict Curve",
+        "operationId": "predict_curve_v1_predict_curve_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictCurveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictCurveResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/predict/batch": {
+      "post": {
+        "tags": [
+          "predict"
+        ],
+        "summary": "Predict Batch",
+        "operationId": "predict_batch_v1_predict_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictBatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictBatchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "model_version"
+        ],
+        "title": "HealthResponse"
+      },
+      "LapContextIn": {
+        "properties": {
+          "circuit": {
+            "type": "string",
+            "title": "Circuit"
+          },
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "driver": {
+            "type": "string",
+            "title": "Driver"
+          },
+          "team": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team"
+          },
+          "track_temp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Track Temp"
+          },
+          "air_temp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Air Temp"
+          },
+          "humidity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Humidity"
+          },
+          "laps_remaining": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Laps Remaining"
+          },
+          "gap_ahead": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gap Ahead"
+          },
+          "in_traffic": {
+            "type": "boolean",
+            "title": "In Traffic",
+            "default": false
+          },
+          "track_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Track Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "circuit",
+          "year",
+          "driver"
+        ],
+        "title": "LapContextIn"
+      },
+      "ModelCardResponse": {
+        "properties": {
+          "card": {
+            "type": "string",
+            "title": "Card"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card",
+          "model_version"
+        ],
+        "title": "ModelCardResponse"
+      },
+      "ModelInfoResponse": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "dataset_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Version"
+          },
+          "metrics": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metrics"
+          },
+          "fuel_effect_per_lap": {
+            "type": "number",
+            "title": "Fuel Effect Per Lap"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "fuel_effect_per_lap",
+          "model_version"
+        ],
+        "title": "ModelInfoResponse"
+      },
+      "PredictBatchRequest": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PredictLapRequest"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "PredictBatchRequest"
+      },
+      "PredictBatchResponse": {
+        "properties": {
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/PredictLapResponse"
+            },
+            "type": "array",
+            "title": "Predictions"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "predictions",
+          "model_version"
+        ],
+        "title": "PredictBatchResponse"
+      },
+      "PredictCurveRequest": {
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/LapContextIn"
+          },
+          "compound": {
+            "type": "string",
+            "title": "Compound",
+            "default": "SOFT"
+          },
+          "ages": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Ages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "context"
+        ],
+        "title": "PredictCurveRequest"
+      },
+      "PredictCurveResponse": {
+        "properties": {
+          "compound": {
+            "type": "string",
+            "title": "Compound"
+          },
+          "ages": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Ages"
+          },
+          "mean": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Mean"
+          },
+          "lower": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Lower"
+          },
+          "upper": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Upper"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "compound",
+          "ages",
+          "mean",
+          "lower",
+          "upper",
+          "model_version"
+        ],
+        "title": "PredictCurveResponse"
+      },
+      "PredictLapRequest": {
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/LapContextIn"
+          },
+          "tyre_age": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Tyre Age"
+          },
+          "compound": {
+            "type": "string",
+            "title": "Compound",
+            "default": "SOFT"
+          }
+        },
+        "type": "object",
+        "required": [
+          "context",
+          "tyre_age"
+        ],
+        "title": "PredictLapRequest"
+      },
+      "PredictLapResponse": {
+        "properties": {
+          "mean": {
+            "type": "number",
+            "title": "Mean"
+          },
+          "lower": {
+            "type": "number",
+            "title": "Lower"
+          },
+          "upper": {
+            "type": "number",
+            "title": "Upper"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mean",
+          "lower",
+          "upper",
+          "model_version"
+        ],
+        "title": "PredictLapResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VersionResponse": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "model_version"
+        ],
+        "title": "VersionResponse"
+      }
+    }
+  }
+}

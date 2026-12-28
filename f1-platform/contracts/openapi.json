@@ -1,0 +1,97 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "F1 Platform API",
+    "version": "v1",
+    "description": "Platform API serving live predictions, monitoring results and registry state to f1-webapp."
+  },
+  "servers": [
+    { "url": "http://localhost:8000" }
+  ],
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/v1/version": {
+      "get": {
+        "summary": "Version info",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/v1/live/{session}/state": {
+      "get": {
+        "summary": "Current race state and latest predictions",
+        "parameters": [
+          { "name": "session", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/v1/live/{session}/events": {
+      "get": {
+        "summary": "SSE stream of predictions and alerts",
+        "parameters": [
+          { "name": "session", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "summary": "Registry versions, stages, metrics, dataset versions",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/v1/models/{version}/rollback": {
+      "post": {
+        "summary": "Rollback to a model version",
+        "parameters": [
+          { "name": "version", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Accepted" } }
+      }
+    },
+    "/v1/models/{version}/promote": {
+      "post": {
+        "summary": "Promote a model version",
+        "parameters": [
+          { "name": "version", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Accepted" } }
+      }
+    },
+    "/v1/monitoring/drift": {
+      "get": {
+        "summary": "Drift timeline",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/v1/monitoring/performance": {
+      "get": {
+        "summary": "Performance timeline",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/v1/monitoring/health": {
+      "get": {
+        "summary": "System health",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/v1/pipeline/runs": {
+      "get": {
+        "summary": "Retraining runs and gate results",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/v1/replay": {
+      "post": {
+        "summary": "Start, pause, change speed or stop a replay session",
+        "responses": { "200": { "description": "Accepted" } }
+      }
+    }
+  }
+}

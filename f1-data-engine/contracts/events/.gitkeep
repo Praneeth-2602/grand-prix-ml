@@ -1,0 +1,2 @@
+# Event schemas (Avro/Protobuf) for the replay producer live here.
+# Schemas are owned by f1-data-engine and consumed by f1-platform at a pinned version.

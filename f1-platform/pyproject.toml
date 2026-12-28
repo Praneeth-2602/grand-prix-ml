@@ -1,0 +1,32 @@
+[project]
+name = "f1-platform"
+version = "0.1.0"
+description = "F1 MLOps layer: streaming, serving glue, monitoring, retraining, promotion, CI/CD and the 2026 drift study."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "pandas>=2.0",
+    "fastapi>=0.115",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    "prometheus-client>=0.20",
+    "uvicorn>=0.30",
+    "kafka-python>=2.0",
+]
+
+[project.scripts]
+f1platform = "f1_platform.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.0",
+    "mypy>=1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/f1_platform"]

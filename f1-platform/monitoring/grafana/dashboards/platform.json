@@ -1,0 +1,53 @@
+{
+  "id": null,
+  "title": "F1 Platform",
+  "tags": ["f1-platform", "mlops"],
+  "style": "dark",
+  "timezone": "UTC",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Prediction Latency",
+      "type": "graph",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, rate(f1_prediction_latency_ms_bucket[5m]))",
+          "legendFormat": "p95 latency",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8}
+    },
+    {
+      "id": 2,
+      "title": "Drift Status",
+      "type": "stat",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "max by (feature) (f1_drift_detected)",
+          "legendFormat": "{{feature}}",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8}
+    },
+    {
+      "id": 3,
+      "title": "Model Versions",
+      "type": "table",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "f1_model_promotions_total",
+          "legendFormat": "{{from_stage}} -> {{to_stage}}",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {"x": 0, "y": 8, "w": 24, "h": 8}
+    }
+  ],
+  "time": {"from": "now-1h", "to": "now"},
+  "refresh": "30s"
+}

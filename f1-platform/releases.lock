@@ -1,0 +1,12 @@
+# releases.lock — pinned versions of all repos in the F1 system.
+#
+# Updated by cross-repo CI on engine releases. Nothing deploys from unpinned
+# versions; on every engine release, CI builds releases.lock candidates and
+# runs the full integration suite before bumping versions here.
+format: "1.0"
+repos:
+  f1-data-engine: "0.1.0"
+  f1-tyre-engine: "0.1.0"
+  f1-strategy-engine: "0.1.0"
+  f1-platform: "0.1.0"
+  f1-webapp: "0.1.0"

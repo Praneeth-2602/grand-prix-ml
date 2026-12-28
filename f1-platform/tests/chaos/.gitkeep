@@ -1,0 +1,2 @@
+# Chaos tests: duplicate, late, out-of-order and malformed events; consumer
+# restart mid-race must corrupt no state and duplicate no predictions.

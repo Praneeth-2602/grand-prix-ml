@@ -1,0 +1,2 @@
+# Strategy refresher: calls f1-strategy-engine every few laps / on key events,
+# publishes strategy recommendations to f1.predictions.strategy.

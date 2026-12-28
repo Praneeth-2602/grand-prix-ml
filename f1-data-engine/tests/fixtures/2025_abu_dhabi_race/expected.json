@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "data_version": "2025",
+  "row_counts": {"sessions": 1, "drivers": 2, "laps": 2},
+  "checksums": {
+    "sessions": "e4713a82716725e76c8ebedcc845cd55",
+    "drivers": "a83c0d91a67bc12cba113b2acdf26408",
+    "laps": "d39de62b182af205834d8bbdd0c9573d"
+  }
+}

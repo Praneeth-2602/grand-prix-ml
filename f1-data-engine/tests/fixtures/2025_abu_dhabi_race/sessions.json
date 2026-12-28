@@ -1,0 +1,13 @@
+{
+  "sessions": [
+    {
+      "session_key": 123,
+      "year": 2025,
+      "country_name": "Abu Dhabi",
+      "session_name": "Race",
+      "date_start": "2025-12-07T13:00:00Z",
+      "date_end": "2025-12-07T15:00:00Z"
+    }
+  ],
+  "fetched_at": "2026-12-22T10:00:00+00:00"
+}

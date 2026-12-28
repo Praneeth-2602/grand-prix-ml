@@ -1,0 +1,3 @@
+# Next.js route handlers acting as a backend for the frontend: proxy and
+# aggregate backend calls, add caching and timeouts, merge responses and
+# translate errors into one format.

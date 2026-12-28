@@ -1,0 +1,2 @@
+# Prefect or Airflow DAGs: ingest check, data validation, dataset build, train,
+# evaluate, register. Triggers: after each race weekend, on drift alert, manual.

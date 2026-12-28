@@ -1,0 +1,2 @@
+# Prediction and monitoring event schemas owned by f1-platform.
+# Replay event schemas are owned by f1-data-engine (contracts/events/).

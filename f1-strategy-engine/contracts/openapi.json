@@ -1,0 +1,297 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "F1 Strategy Engine API",
+    "version": "v1",
+    "description": "Strategy simulation, search and undercut API (Engine 3)."
+  },
+  "servers": [
+    { "url": "http://localhost:8000" }
+  ],
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "summary": "Health check",
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string" },
+                    "simulator_version": { "type": "string" },
+                    "tyre_model_version": { "type": ["string", "null"] },
+                    "data_version": { "type": ["string", "null"] }
+                  },
+                  "required": ["status", "simulator_version"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/version": {
+      "get": {
+        "summary": "Version info",
+        "operationId": "version",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "simulator_version": { "type": "string" },
+                    "tyre_model_version": { "type": ["string", "null"] },
+                    "data_version": { "type": ["string", "null"] },
+                    "seed": { "type": "integer" }
+                  },
+                  "required": ["simulator_version", "seed"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/assumptions": {
+      "get": {
+        "summary": "Simulator assumptions and default config",
+        "operationId": "assumptions",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "simulator_version": { "type": "string" },
+                    "tyre_model_version": { "type": ["string", "null"] },
+                    "data_version": { "type": ["string", "null"] },
+                    "traffic_zone": { "type": "number" },
+                    "pit_loss_seconds": { "type": "number" },
+                    "sc_lap_time_factor": { "type": "number" },
+                    "sc_pit_loss_factor": { "type": "number" }
+                  },
+                  "required": ["simulator_version"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/simulate": {
+      "post": {
+        "summary": "Run one strategy over n Monte Carlo simulations",
+        "operationId": "simulate",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "state": { "$ref": "#/components/schemas/RaceState" },
+                  "strategy": { "$ref": "#/components/schemas/Strategy" },
+                  "n": { "type": "integer" },
+                  "seed": { "type": "integer" },
+                  "config": { "$ref": "#/components/schemas/SimConfig" }
+                },
+                "required": ["state", "strategy", "n", "seed", "config"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Simulation result",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SimulationResult" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/search": {
+      "post": {
+        "summary": "Grid search over a strategy space with common random numbers",
+        "operationId": "search",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "state": { "$ref": "#/components/schemas/RaceState" },
+                  "driver": { "type": "string" },
+                  "space": { "$ref": "#/components/schemas/StrategySpace" },
+                  "n": { "type": "integer" },
+                  "seed": { "type": "integer" },
+                  "config": { "$ref": "#/components/schemas/SimConfig" }
+                },
+                "required": ["state", "driver", "space", "n", "seed", "config"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Job started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "job_id": { "type": "string" }
+                  },
+                  "required": ["job_id"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/jobs/{job_id}": {
+      "get": {
+        "summary": "Poll a search job for progress and final results",
+        "operationId": "job_get",
+        "parameters": [
+          { "name": "job_id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Job status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "status": { "type": "string" },
+                    "progress": { "type": "number" },
+                    "result": {},
+                    "error": { "type": ["string", "null"] }
+                  },
+                  "required": ["id", "status", "progress"]
+                }
+              }
+            }
+          },
+          "404": { "description": "Job not found" }
+        }
+      }
+    },
+    "/v1/undercut": {
+      "post": {
+        "summary": "Undercut estimator (stubbed until M6)",
+        "operationId": "undercut",
+        "responses": {
+          "501": { "description": "Not implemented yet" }
+        }
+      }
+    },
+    "/v1/backtests": {
+      "get": {
+        "summary": "List backtest runs (empty until M5)",
+        "operationId": "backtests_list",
+        "responses": {
+          "200": {
+            "description": "List of backtest runs",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "type": "object" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/backtests/{run_id}": {
+      "get": {
+        "summary": "Get a backtest run (empty until M5)",
+        "operationId": "backtest_get",
+        "parameters": [
+          { "name": "run_id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "404": { "description": "Backtest run not found" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "RaceState": {
+        "type": "object",
+        "properties": {
+          "session_key": { "type": "integer" },
+          "lap": { "type": "integer" },
+          "total_laps": { "type": "integer" },
+          "drivers": { "type": "array", "items": { "type": "string" } },
+          "positions": { "type": "object", "additionalProperties": { "type": "integer" } },
+          "gaps": { "type": "object", "additionalProperties": { "type": "number" } },
+          "compounds": { "type": "object", "additionalProperties": { "type": "string" } },
+          "tyre_age": { "type": "object", "additionalProperties": { "type": "integer" } },
+          "stint_start_lap": { "type": "object", "additionalProperties": { "type": "integer" } }
+        },
+        "required": ["session_key", "lap", "total_laps", "drivers", "positions", "gaps", "compounds", "tyre_age", "stint_start_lap"]
+      },
+      "Strategy": {
+        "type": "object",
+        "properties": {
+          "pit_laps": { "type": "array", "items": { "type": "integer" } },
+          "compounds": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["pit_laps", "compounds"]
+      },
+      "SimConfig": {
+        "type": "object",
+        "properties": {
+          "seed": { "type": "integer" },
+          "n_simulations": { "type": "integer" },
+          "noise_scale": { "type": "number" },
+          "safety_car_hazard": { "type": "number" },
+          "safety_car_model": { "type": "string" }
+        },
+        "required": ["seed", "n_simulations", "noise_scale", "safety_car_hazard", "safety_car_model"]
+      },
+      "StrategySpace": {
+        "type": "object",
+        "properties": {
+          "pit_laps": { "type": "array", "items": { "type": "integer" } },
+          "compounds": { "type": "array", "items": { "type": "array", "items": { "type": "string" } } },
+          "max_stops": { "type": "integer" }
+        },
+        "required": ["pit_laps", "compounds"]
+      },
+      "SimulationResult": {
+        "type": "object",
+        "properties": {
+          "strategy": { "$ref": "#/components/schemas/Strategy" },
+          "finishing_distribution": { "type": "object" },
+          "expected_position": { "type": "object" },
+          "podium_probability": { "type": "object" },
+          "points_probability": { "type": "object" },
+          "percentiles": { "type": "object" },
+          "time_breakdown": { "type": "object" },
+          "simulator_version": { "type": "string" },
+          "tyre_model_version": { "type": ["string", "null"] },
+          "data_version": { "type": ["string", "null"] },
+          "seed": { "type": "integer" }
+        },
+        "required": ["strategy", "expected_position", "podium_probability", "points_probability", "simulator_version", "seed"]
+      }
+    }
+  }
+}

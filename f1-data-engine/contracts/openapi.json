@@ -1,0 +1,25 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "F1 Data Engine API",
+    "version": "v1",
+    "description": "Read-only query API for ingested F1 race data. Placeholder contract — see Spec f1-data-engine (Engine 1).md section 5."
+  },
+  "servers": [
+    { "url": "http://localhost:8000" }
+  ],
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/v1/version": {
+      "get": {
+        "summary": "Version and data version",
+        "responses": { "200": { "description": "OK" } }
+      }
+    }
+  }
+}

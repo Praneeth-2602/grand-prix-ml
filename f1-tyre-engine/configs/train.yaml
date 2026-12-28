@@ -1,0 +1,6 @@
+# f1-tyre-engine training config (§7: make train)
+seed: 42
+data_version: v1
+gate_margin: 0.15
+model_name: f1-tyre-model
+artifacts_dir: artifacts

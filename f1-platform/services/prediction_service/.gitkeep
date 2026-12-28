@@ -1,0 +1,2 @@
+# Prediction service: loads production model from MLflow, scores completed laps,
+# publishes predictions with model version and latency; supports shadow models.

@@ -1,0 +1,34 @@
+# 2026 Drift Study Configuration
+#
+# Defines the retraining strategies compared in the drift study per Spec
+# section 9.
+
+study_name: "2026 regulation drift study"
+training_period: "2023-2025"
+replay_period: "2026"
+model_name: "f1_tyre_production"
+model_version: "v1.0"
+
+retraining_strategies:
+  - name: never
+    description: "Never retrain after initial training on 2023-2025 data."
+    trigger: none
+  - name: every_race
+    description: "Retrain after every 2026 race using accumulated data."
+    trigger: every_race
+  - name: on_drift
+    description: "Retrain when the drift detector fires (PSI/KS threshold breached)."
+    trigger: drift_alert
+    psi_threshold: 0.2
+    ks_threshold: 0.2
+  - name: weighted
+    description: "Retrain with weights favouring the new 2026 season data."
+    trigger: every_race
+    weight_scheme: "new_season_favouring"
+    recent_race_weight: 2.0
+
+evaluation:
+  metrics: ["mae", "protected_set_mae"]
+  holdout_races: 3
+  bootstrap_samples: 1000
+  confidence_level: 0.95
